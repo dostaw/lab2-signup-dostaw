@@ -1,0 +1,92 @@
+﻿@page
+@model lab2_signup_dostaw.Pages.SignupModel
+@{
+}
+
+
+<main class="container py-4">
+
+    <h1 class="mb-3">Pep Rally & Bonfire – Signup</h1>
+    <p class="text-muted">Fields marked * are required.</p>
+
+    @if (Model.Success)
+    {
+        <div class="alert alert-success">
+            <strong>@Model.ConfirmationMessage</strong>
+        </div>
+        <a asp-page="/Index" class="btn btn-outline-secondary">Back to Home</a>
+    }
+    else
+    {
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Year" class="form-label"></label>
+                <select asp-for="Year" class="form-select">
+                    <option value="">-- Select Year --</option>
+                    <option>Freshman</option>
+                    <option>Sophomore</option>
+                    <option>Junior</option>
+                    <option>Senior</option>
+                </select>
+                <span asp-validation-for="Year" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Major" class="form-label"></label>
+                <input asp-for="Major" class="form-control" />
+                <span class="form-text">Optional</span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RSVP" class="form-label"></label>
+                <select asp-for="RSVP" class="form-select">
+                    <option value="">-- Are you attending? --</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+                <span asp-validation-for="RSVP" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ShirtSize" class="form-label"></label>
+                <select asp-for="ShirtSize" class="form-select">
+                    <option value="">-- Optional T-Shirt Size --</option>
+                    <option>XS</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+                <span class="form-text">Optional</span>
+            </div>
+
+            <!-- Buttons: Clear, Populate, Submit -->
+            <div class="d-flex gap-2">
+                <a asp-page-handler="Clear" class="btn btn-outline-danger" role="button">Clear</a>
+                <a asp-page-handler="Populate" class="btn btn-outline-secondary" role="button">Populate</a>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    }
+
+</main>
+
+@section Scripts {
+    <!-- Use the template's validation partial if present -->
+    <partial name="_ValidationScriptsPartial" />
+}
